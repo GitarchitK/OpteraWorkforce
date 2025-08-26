@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { useAuth } from "@/hooks/useAuth";
+import { LandingPage } from "@/pages/landing";
+import { RegisterPage } from "@/pages/register";
 import NotFound from "@/pages/not-found";
 import LoginPage from "@/pages/login";
 import DashboardPage from "@/pages/dashboard";
@@ -17,6 +19,7 @@ import LeavePage from "@/pages/leave";
 import InvoicesPage from "@/pages/invoices";
 import NotificationsPage from "@/pages/notifications";
 import ProfilePage from "@/pages/profile";
+import { LandingHeader } from "@/components/Layout/LandingHeader";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { currentUser, loading } = useAuth();
@@ -39,27 +42,71 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function PublicRoute({ children }: { children: React.ReactNode }) {
+  return (
+    <div>
+      <LandingHeader />
+      {children}
+    </div>
+  );
+}
+
 function Router() {
   return (
     <Switch>
       <Route path="/login" component={LoginPage} />
-      <Route path="/">
+      <Route path="/register" component={RegisterPage} />
+      <Route path="/dashboard">
         <ProtectedRoute>
-          <Switch>
-            <Route path="/dashboard" component={DashboardPage} />
-            <Route path="/users" component={UsersPage} />
-            <Route path="/projects" component={ProjectsPage} />
-            <Route path="/tasks" component={TasksPage} />
-            <Route path="/attendance" component={AttendancePage} />
-            <Route path="/leave" component={LeavePage} />
-            <Route path="/invoices" component={InvoicesPage} />
-            <Route path="/notifications" component={NotificationsPage} />
-            <Route path="/profile" component={ProfilePage} />
-            <Route path="/" component={DashboardPage} />
-            <Route component={NotFound} />
-          </Switch>
+          <DashboardPage />
         </ProtectedRoute>
       </Route>
+      <Route path="/users">
+        <ProtectedRoute>
+          <UsersPage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/projects">
+        <ProtectedRoute>
+          <ProjectsPage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/tasks">
+        <ProtectedRoute>
+          <TasksPage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/attendance">
+        <ProtectedRoute>
+          <AttendancePage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/leave">
+        <ProtectedRoute>
+          <LeavePage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/invoices">
+        <ProtectedRoute>
+          <InvoicesPage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/notifications">
+        <ProtectedRoute>
+          <NotificationsPage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/profile">
+        <ProtectedRoute>
+          <ProfilePage />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/">
+        <PublicRoute>
+          <LandingPage />
+        </PublicRoute>
+      </Route>
+      <Route component={NotFound} />
     </Switch>
   );
 }

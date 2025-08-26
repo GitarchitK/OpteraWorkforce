@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Logo } from "@/components/ui/logo";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
@@ -50,77 +50,96 @@ export function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-dark px-4">
-      <Card className="w-full max-w-md bg-white dark:bg-dark-card border dark:border-dark-border">
-        <CardHeader className="text-center space-y-4">
-          <div className="flex justify-center">
-            <Logo size="lg" />
-          </div>
-          <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
-            Welcome Back
-          </CardTitle>
-          <CardDescription className="text-gray-600 dark:text-gray-400">
-            Sign in to your Optera account
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-gray-700 dark:text-gray-300">
-                Email Address
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="bg-gray-50 dark:bg-dark border-gray-200 dark:border-dark-border"
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center px-6 py-12">
+      <div className="w-full max-w-md">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <Link href="/">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 cursor-pointer hover:text-blue-600">
+              Optera
+            </h1>
+          </Link>
+          <p className="text-gray-600 dark:text-gray-300">
+            Welcome back! Please sign in to your account
+          </p>
+        </div>
+
+        <Card className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-0 shadow-xl">
+          <CardHeader>
+            <CardTitle className="text-2xl text-center text-gray-900 dark:text-white">
+              Sign In
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <Label htmlFor="email">Email Address</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  disabled={loading}
+                  data-testid="input-email"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  disabled={loading}
+                  data-testid="input-password"
+                />
+              </div>
+              
+              <Button
+                type="submit"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3"
                 disabled={loading}
-                data-testid="input-email"
-              />
-            </div>
+                data-testid="button-login"
+              >
+                {loading ? (
+                  <>
+                    <i className="fas fa-spinner fa-spin mr-2"></i>
+                    Signing In...
+                  </>
+                ) : (
+                  <>
+                    <i className="fas fa-sign-in-alt mr-2"></i>
+                    Sign In
+                  </>
+                )}
+              </Button>
+            </form>
             
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-gray-700 dark:text-gray-300">
-                Password
-              </Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="bg-gray-50 dark:bg-dark border-gray-200 dark:border-dark-border"
-                disabled={loading}
-                data-testid="input-password"
-              />
+            <div className="mt-6 text-center">
+              <p className="text-gray-600 dark:text-gray-300">
+                Don't have an account?{" "}
+                <Link href="/register">
+                  <span className="text-blue-600 hover:text-blue-700 font-medium cursor-pointer" data-testid="link-register">
+                    Register your company
+                  </span>
+                </Link>
+              </p>
             </div>
-            
-            <Button
-              type="submit"
-              className="w-full bg-primary hover:bg-blue-700 text-white"
-              disabled={loading}
-              data-testid="button-login"
-            >
-              {loading ? (
-                <>
-                  <i className="fas fa-spinner fa-spin mr-2"></i>
-                  Signing In...
-                </>
-              ) : (
-                "Sign In"
-              )}
+          </CardContent>
+        </Card>
+
+        <div className="mt-8 text-center">
+          <Link href="/">
+            <Button variant="ghost" className="text-gray-600 hover:text-gray-800 dark:text-gray-300 dark:hover:text-white" data-testid="button-back-home">
+              <i className="fas fa-arrow-left mr-2"></i>
+              Back to Home
             </Button>
-          </form>
-          
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Need help? Contact your administrator for account access.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
